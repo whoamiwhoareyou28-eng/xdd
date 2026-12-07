@@ -44,6 +44,11 @@ local function patchWhitelist(source)
 	source = replaceAll(source, marker, injected)
 	source = replaceAll(source, decodeLine, decodedTable)
 	source = replaceAll(source, "Players.LocalPlayer:Kick(inputValue)", 'warn("[patched] " .. tostring(inputValue))')
+
+	-- Si el hub cambio de formato, avisamos en vez de arrancar con whitelist activa.
+	if string.find(source, decodeLine, 1, true) then
+		error("[Banana Cat] el hub cambio de formato; el parche no se aplico", 0)
+	end
 	return source
 end
 
